@@ -17,7 +17,7 @@
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"audit:ci": "pnpm audit --audit-level high",
-		"test:deps": "node --test tests/"
+		"test:deps": "node --test \"tests/**/*.test.mjs\""
 	},
 	"imports": {
 		"#lib": "./src/lib/index.js",
