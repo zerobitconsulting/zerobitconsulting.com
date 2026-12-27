@@ -26,6 +26,10 @@ jobs:
       # from corepack, pinned by package.json "packageManager".
       - run: corepack enable && pnpm --version
       - run: pnpm install --frozen-lockfile
+      - name: Dependency audit gate (high/critical)
+        run: pnpm audit:ci
+      - name: Dependency floor regression tests (#19)
+        run: pnpm test:deps
       - run: pnpm check
       - run: pnpm lint
       - name: Production build (adapter-vercel)
