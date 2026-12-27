@@ -38,9 +38,9 @@
 			>
 				{site.email}
 			</span>
-			<span class="ml-3 inline-block text-signal transition-transform group-hover:translate-x-2"
-				>→</span
-			>
+			<span class="ml-3 inline-block text-signal transition-transform group-hover:translate-x-2">
+				→
+			</span>
 		</a>
 
 		<div class="mt-16">

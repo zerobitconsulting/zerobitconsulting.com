@@ -29,10 +29,13 @@ const cmp = (a, b) => {
 function installedVersions(name) {
 	const out = execFileSync('pnpm', ['why', name, '--json'], { encoding: 'utf8' });
 	const seen = new Set();
+	// pnpm why --json has emitted both a dependency tree keyed by name and a
+	// flat list of { name, version } entries; accept either shape.
 	const walk = (node) => {
 		if (!node || typeof node !== 'object') return;
+		if (node.name === name && typeof node.version === 'string') seen.add(node.version);
 		for (const [k, v] of Object.entries(node)) {
-			if (k === name && v && v.version) seen.add(v.version);
+			if (k === name && v && typeof v.version === 'string') seen.add(v.version);
 			if (v && typeof v === 'object') walk(v);
 		}
 	};
