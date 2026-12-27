@@ -18,12 +18,13 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           # Matches the Vercel project's nodeVersion (24.x).
           node-version: 24
-          cache: pnpm
+      # Org policy allows only GitHub-owned and verified actions, so pnpm comes
+      # from corepack, pinned by package.json "packageManager".
+      - run: corepack enable && pnpm --version
       - run: pnpm install --frozen-lockfile
       - name: Dependency audit gate (high/critical)
         run: pnpm audit:ci
